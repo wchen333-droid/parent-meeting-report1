@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>育林國小輔導室校務報告（簡報版）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        body {
+            font-family: 'Varela Round', sans-serif;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+        }
+        .slides-container {
+            flex-grow: 1;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out, background 0.8s ease-in-out;
+            box-sizing: border-box;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 2rem;
+        }
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+        .slide-content > * {
+            transform: translateY(20px);
+            opacity: 0;
+            transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+        }
+        .slide.active .slide-content > * {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        .slide.active .slide-content > *:nth-child(1) { transition-delay: 0.2s; }
+        .slide.active .slide-content > *:nth-child(2) { transition-delay: 0.4s; }
+        .slide.active .slide-content > *:nth-child(3) { transition-delay: 0.6s; }
+        .slide.active .slide-content > *:nth-child(4) { transition-delay: 0.8s; }
+        .slide.active .slide-content > *:nth-child(5) { transition-delay: 1.0s; }
+        .slide-layout-flex {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            gap: 1.5rem;
+            padding: 2.5rem 0;
+        }
+        @media (min-width: 768px) {
+            .slide-layout-flex {
+                flex-direction: row;
+                gap: 3rem;
+                align-items: stretch;
+            }
+        }
+        .text-panel {
+            border-radius: 2.5rem;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+            padding: 3rem 5rem;
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 400px;
+        }
+        .image-panel {
+            border-radius: 2.5rem;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+            background-color: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-panel img {
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 1.5rem;
+        }
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+        .text-shadow-heading {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+        .nav-buttons {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+            padding: 0 2rem;
+            z-index: 20;
+        }
+        .nav-button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border-radius: 50%;
+            width: 3.5rem;
+            height: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .nav-button:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+            transform: scale(1.1);
+        }
+        .accordion-container {
+            border: 1px solid #e2e8f0;
+            border-radius: 2rem;
+            overflow: hidden;
+            transition: box-shadow 0.3s, border-color 0.3s;
+            margin-bottom: 1.5rem;
+        }
+        .accordion-container:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        .accordion-container.highlighted {
+            border-color: #dc2626;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.2);
+        }
+        .accordion-header {
+            background: linear-gradient(135deg, #a8d5e2 0%, #b8e2f2 100%);
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1c5253;
+            transition: all 0.3s;
+        }
+        .accordion-header:hover {
+            background: linear-gradient(135deg, #9bc4d1 0%, #a8d5e2 100%);
+        }
+        .accordion-header i {
+            transition: transform 0.3s ease;
+            font-size: 2rem;
+            color: #1c5253;
+        }
+        .accordion-header.active i {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease-out;
+            background-color: #f7f9fc;
+        }
+        .accordion-content.open {
+            max-height: 1000px;
+            padding-bottom: 2rem;
+        }
+        .sub-accordion-container {
+            border: 1px solid #e2e8f0;
+            border-radius: 1.5rem;
+            margin-top: 1.5rem;
+            overflow: hidden;
+            transition: box-shadow 0.3s, border-color 0.3s;
+        }
+        .sub-accordion-container:hover {
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .sub-accordion-container.highlighted {
+            border-color: #dc2626;
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.2);
+        }
+        .sub-accordion-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #555;
+            transition: all 0.3s;
+            background-color: #edf2f7;
+        }
+        .sub-accordion-header:hover {
+            color: #1a73e8;
+            background-color: #e0e7ee;
+        }
+        .sub-accordion-header.active {
+            background-color: #fecaca;
+            color: #b91c1c;
+        }
+        .sub-accordion-content {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.7s ease-out, padding 0.7s ease-out;
+            background-color: #f7f9fc;
+        }
+        .sub-accordion-content.open {
+            max-height: 500px;
+            padding: 1.5rem 2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Slides container -->
+    <div class="slides-container">
+        <!-- Cover slide -->
+        <div id="slide-1" class="slide active">
+            <div class="text-panel text-center w-full max-w-5xl slide-content" style="background-color: rgba(255, 255, 255, 0.5);">
+                <h1 class="text-6xl md:text-8xl font-extrabold mb-5 text-emerald-700 text-shadow-heading tracking-wide">育林國小校務報告</h1>
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6 tracking-wide">輔導的心力量－與您同行</h2>
+                <p class="text-2xl md:text-3xl text-gray-600 mb-4">輔導室工作概況與未來展望</p>
+                <p class="text-xl md:text-2xl text-gray-500 mb-3">報告人：輔導主任 陳昱彣</p>
+                <p class="text-lg text-gray-400">日期：114.09.26</p>
+            </div>
+        </div>
+
+        <!-- Our Shared Goal (Accordion version) -->
+        <div id="slide-2" class="slide">
+            <div class="slide-layout-flex slide-content">
+                <div class="image-panel">
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBbX381sqMMUKtRcHLX2GTRMMbhz3mLljwyGfCIBpyOUsfxbAKufhGpMu51mgtNYZW2hXpmNMt_U5hQMrnRdeem6ge41msCbrX8zAkSPsd3NUl7KDwadjSitekuJtse7E8YgVjxaSewR8FdnnW0U-2=w1365-h911-s-no-gm?authuser=0" alt="我們的共同目標" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+                <div class="text-panel">
+                    <h2 class="flex items-center mb-4 text-3xl md:text-4xl font-extrabold tracking-wide text-shadow-heading">
+                        <i class="fas fa-bullseye bg-blue-400 text-white rounded-full p-3 text-2xl flex items-center justify-center mr-3 shadow-md"></i>
+                        我們的目標：從「全人」到「終身」的溫暖航道
+                    </h2>
+                    
+                    <div class="flex flex-col gap-4">
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('goal-1', true)">
+                                <span class="text-2xl md:text-3xl">核心理念</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="goal-1" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">
+                                    輔導室不只是解決問題，更是為每個孩子打造一條通往自我實現的溫暖航道。
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('goal-2', true)">
+                                <span class="text-2xl md:text-3xl">最終目標</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="goal-2" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">
+                                    培養學生具備社會適應力與應變力，成為能夠自我成長與自我實現的終身學習者。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('goal-3', true)">
+                                <span class="text-2xl md:text-3xl">我們的角色</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="goal-3" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">
+                                    將輔導室定位為「加油站」，隨時為全校師生提供專業與能量補給。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('goal-4', true)">
+                                <span class="text-2xl md:text-3xl">成就每一個孩子</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="goal-4" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">
+                                    透過關懷與專業，幫助學生發掘潛能，找到屬於自我亮點。
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seeing Children's Needs (Accordion) -->
+        <div id="slide-3" class="slide">
+            <div class="slide-layout-flex slide-content">
+                <div class="image-panel">
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBbX381sqMMUKtRcHLX2GTRMMbhz3mLljwyGfCIBpyOUsfxbAKufhGpMu51mgtNYZW2hXpmNMt_U5hQMrnRdeem6ge41msCbrX8zAkSPsd3NUl7KDwadjSitekuJtse7E8YgVjxaSewR8FdnnW0U-2=w1365-h911-s-no-gm?authuser=0" alt="學生的輔導趨勢" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+                <div class="text-panel">
+                    <h2 class="flex items-center mb-4 text-3xl md:text-4xl font-extrabold tracking-wide text-shadow-heading">
+                        <i class="fas fa-search bg-orange-400 text-white rounded-full p-3 text-2xl flex items-center justify-center mr-3 shadow-md"></i>
+                        看見孩子的需要：本校學生輔導趨勢
+                    </h2>
+                    
+                    <div class="flex flex-col gap-4">
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('trend-1', true)">
+                                <span class="text-2xl md:text-3xl">人際與情緒困擾增加</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="trend-1" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">越來越多孩子因人際關係或情緒問題前來尋求協助。</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('trend-2', true)">
+                                <span class="text-2xl md:text-3xl">身心健康問題浮現</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="trend-2" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">近期個案中，出現需要特別關注的精神疾患或自我傷害議題。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('trend-3', true)">
+                                <span class="text-2xl md:text-3xl">ADHD個案數顯著成長</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="trend-3" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">這些孩子需要更多耐心與專業策略來引導，以減少行為困擾。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('trend-4', true)">
+                                <span class="text-2xl md:text-3xl">中高年級的挑戰</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="trend-4" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">隨著社交圈擴大，高年級孩子的同儕影響力與人際困擾更需要我們及早介入。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Our Team -->
+        <div id="slide-4" class="slide">
+            <div class="slide-layout-flex slide-content">
+                <div class="image-panel">
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBbX381sqMMUKtRcHLX2GTRMMbhz3mLljwyGfCIBpyOUsfxbAKufhGpMu51mgtNYZW2hXpmNMt_U5hQMrnRdeem6ge41msCbrX8zAkSPsd3NUl7KDwadjSitekuJtse7E8YgVjxaSewR8FdnnW0U-2=w1365-h911-s-no-gm?authuser=0" alt="輔導室的團隊" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+                <div class="text-panel">
+                    <h2 class="flex items-center mb-4 text-3xl md:text-4xl font-extrabold tracking-wide text-shadow-heading">
+                        <i class="fas fa-hands-helping bg-green-400 text-white rounded-full p-3 text-2xl flex items-center justify-center mr-3 shadow-md"></i>
+                        我們的團隊：專業與合作的力量
+                    </h2>
+                    
+                    <div class="flex flex-col gap-4 w-full">
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('team-staff', true)">
+                                <span class="text-2xl md:text-3xl">輔導室師資</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="team-staff" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">
+                                    <span class="font-bold">專任輔導師資：</span> 輔導主任1名、專任輔導老師1名、兼任輔導老師2名、特教老師2名。
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('team-external', true)">
+                                <span class="text-2xl md:text-3xl">外部專業支援</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="team-external" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">學校社工師、學校心理師、鐘點心理師、社區醫療資源。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('team-collaboration', true)">
+                                <span class="text-2xl md:text-3xl">我們的合作模式</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="team-collaboration" class="accordion-content">
+                                <p class="text-xl text-gray-700 leading-relaxed mt-2">我們是一個緊密合作的專業團隊，透過定期會議與個案討論，為每個孩子量身打造最適合的輔導計畫。當孩子遇到更複雜的問題時，我們能立即連結外部的專業社工師與心理師，確保孩子獲得最及時的協助。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Holistic Education Strategy -->
+        <div id="slide-5" class="slide">
+            <div class="slide-layout-flex slide-content">
+                <div class="image-panel">
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBbX381sqMMUKtRcHLX2GTRMMbhz3mLljwyGfCIBpyOUsfxbAKufhGpMu51mgtNYZW2hXpmNMt_U5hQMrnRdeem6ge41msCbrX8zAkSPsd3NUl7KDwadjSitekuJtse7E8YgVjxaSewR8FdnnW0U-2=w1365-h911-s-no-gm?authuser=0" alt="全人教育策略" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+                <div class="text-panel">
+                    <h2 class="flex items-center mb-4 text-3xl md:text-4xl font-extrabold tracking-wide text-shadow-heading">
+                        <i class="fas fa-brain bg-purple-400 text-white rounded-full p-3 text-2xl flex items-center justify-center mr-3 shadow-md"></i>
+                        全人教育策略
+                    </h2>
+                    
+                    <div class="flex flex-col gap-4 w-full">
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('strategy-friendly', true)">
+                                <span class="text-2xl md:text-3xl">營造友善校園</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="strategy-friendly" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">透過反霸凌、生命教育等活動，建立一個尊重、包容與和諧的學習環境。</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('strategy-strengthen', true)">
+                                <span class="text-2xl md:text-3xl">強化輔導功能</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="strategy-strengthen" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">推動三級輔導，從預防、發展性輔導到危機處理，為學生提供全面性的支持。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('strategy-gender', true)">
+                                <span class="text-2xl md:text-3xl">實踐性平教育</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="strategy-gender" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">透過性別平等課程與活動，培養學生尊重多元性別特質，並具備性侵害與性騷擾防治知能。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('strategy-life', true)">
+                                <span class="text-2xl md:text-3xl">推動生命教育</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="strategy-life" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">引導學生探索自我價值、珍愛生命，學習面對挫折與困難。</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('strategy-special', true)">
+                                <span class="text-2xl md:text-3xl">宣揚特殊教育</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="strategy-special" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">提供特教學生個別化教育與支持，同時向全校推廣融合教育理念。</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-container">
+                            <div class="accordion-header" onclick="toggleAccordion('strategy-social', true)">
+                                <span class="text-2xl md:text-3xl">綜整社會資源</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="strategy-social" class="accordion-content">
+                                <p class="text-xl text-gray-700 mt-2">與社區、社福機構建立合作，為學生提供更廣泛的支援與協助。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- What We Will Do? (Accordion) -->
+        <div id="slide-6" class="slide">
+            <div class="slide-layout-flex slide-content">
+                <div class="text-panel">
+                    <h2 class="flex items-center mb-4 text-3xl md:text-4xl font-extrabold tracking-wide text-shadow-heading">
+                        <i class="fas fa-cogs bg-red-400 text-white rounded-full p-3 text-2xl flex items-center justify-center mr-3 shadow-md"></i>
+                        學生輔導策略
+                    </h2>
+                    
+                    <div id="strategy-content">
+                        <div class="sub-accordion-container">
+                            <div class="sub-accordion-header" onclick="toggleAccordion('strategy-one-on-one', true)">
+                                <h3>一對一輔導 (個案晤談)</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="strategy-one-on-one" class="sub-accordion-content">
+                                <p class="text-xl text-gray-700">幫助孩子處理人際、情緒、行為等個人困擾，預計每學期服務至少 <span class="font-bold text-red-600">150人次</span>，每次晤談至少30分鐘。</p>
+                            </div>
+                        </div>
+                        <div class="sub-accordion-container">
+                            <div class="sub-accordion-header" onclick="toggleAccordion('strategy-group', true)">
+                                <h3>團體輔導 (小團體)</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="strategy-group" class="sub-accordion-content">
+                                <p class="text-xl text-gray-700 mb-2">透過同儕互動，讓孩子學習處理情緒與建立人際關係。</p>
+                                <ul class="space-y-1 text-xl text-gray-700">
+                                    <li><span class="font-bold">第一學期：</span> 「心光小隊—情緒小團體」、「出發吧!森友們—SEL情緒與人際團體」。</li>
+                                    <li><span class="font-bold">第二學期：</span> 「人際探索島—人際小團體」。</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="sub-accordion-container">
+                            <div class="sub-accordion-header" onclick="toggleAccordion('strategy-class', true)">
+                                <h3>班級輔導 (入班宣導)</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="strategy-class" class="sub-accordion-content">
+                                <p class="text-xl text-gray-700">我們將走進每個班級，主動提供預防性的輔導課程，涵蓋主題包含低年級、中年級和高年級的重點內容。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-panel">
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBbX381sqMMUKtRcHLX2GTRMMbhz3mLljwyGfCIBpyOUsfxbAKufhGpMu51mgtNYZW2hXpmNMt_U5hQMrnRdeem6ge41msCbrX8zAkSPsd3NUl7KDwadjSitekuJtse7E8YgVjxaSewR8FdnnW0U-2=w1365-h911-s-no-gm?authuser=0" alt="學生輔導策略" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+            </div>
+        </div>
+
+        <!-- How We Collaborate with You? (Accordion) -->
+        <div id="slide-7" class="slide">
+            <div class="slide-layout-flex slide-content">
+                <div class="image-panel">
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBbX381sqMMUKtRcHLX2GTRMMbhz3mLljwyGfCIBpyOUsfxbAKufhGpMu51mgtNYZW2hXpmNMt_U5hQMrnRdeem6ge41msCbrX8zAkSPsd3NUl7KDwadjSitekuJtse7E8YgVjxaSewR8FdnnW0U-2=w1365-h911-s-no-gm?authuser=0" alt="親師與社區連結" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+                <div class="text-panel">
+                    <h2 class="flex items-center mb-4 text-3xl md:text-4xl font-extrabold tracking-wide text-shadow-heading">
+                        <i class="fas fa-handshake bg-purple-400 text-white rounded-full p-3 text-2xl flex items-center justify-center mr-3 shadow-md"></i>
+                        親師與社區連結
+                    </h2>
+                    
+                    <div id="collaboration-content">
+                        <div class="sub-accordion-container">
+                            <div class="sub-accordion-header" onclick="toggleAccordion('collaboration-teacher', true)">
+                                <h3>教師知能提升</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="collaboration-teacher" class="sub-accordion-content">
+                                <p class="text-xl text-gray-700">辦理研習，幫助老師更了解ADHD、情緒與行為問題，讓老師能成為孩子在班級中第一線的守護者。</p>
+                            </div>
+                        </div>
+                        <div class="sub-accordion-container">
+                            <div class="sub-accordion-header" onclick="toggleAccordion('collaboration-parent', true)">
+                                <h3>家長諮詢服務</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="collaboration-parent" class="sub-accordion-content">
+                                <p class="text-xl text-gray-700">我們提供多元管道（電話、晤談），讓家長在教養上遇到困惑時，隨時有人可以諮詢與討論。</p>
+                            </div>
+                        </div>
+                        <div class="sub-accordion-container">
+                            <div class="sub-accordion-header" onclick="toggleAccordion('collaboration-lecture', true)">
+                                <h3>家庭教育講座</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="collaboration-lecture" class="sub-accordion-content">
+                                <p class="text-xl text-gray-700">主題包含：「正向親子溝通」、「協助孩子面對網路世界」、「培養挫折復原力」，都是我們觀察到家長最關心的議題。</p>
+                            </div>
+                        </div>
+                        <div class="sub-accordion-container">
+                            <div class="sub-accordion-header" onclick="toggleAccordion('collaboration-external', true)">
+                                <h3>校外資源連結</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="collaboration-external" class="sub-accordion-content">
+                                <p class="text-xl text-gray-700">當孩子或家庭遇到經濟、照顧或醫療等挑戰時，我們將持續與「實物銀行」、「新北市慈善會」、「貴格教會」、「希望兒少」、「扶輪之子」等外部資源合作，為弱勢家庭提供實質的協助。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Funding Needs (Accordion) -->
+        <div id="slide-8" class="slide">
+            <div class="slide-layout-flex slide-content">
+                <div class="image-panel">
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBbX381sqMMUKtRcHLX2GTRMMbhz3mLljwyGfCIBpyOUsfxbAKufhGpMu51mgtNYZW2hXpmNMt_U5hQMrnRdeem6ge41msCbrXzAkSPsd3NUl7KDwadjSitekuJtse7E8YgVjxaSewR8FdnnW0U-2=w1365-h911-s-no-gm?authuser=0" alt="經費需求" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+                <div class="text-panel">
+                    <h2 class="flex items-center mb-4 text-3xl md:text-4xl font-extrabold tracking-wide text-shadow-heading">
+                        <i class="fas fa-dollar-sign bg-teal-400 text-white rounded-full p-3 text-2xl flex items-center justify-center mr-3 shadow-md"></i>
+                        經費需求
+                    </h2>
+                    
+                    <div id="funding-content">
+                        <p class="text-2xl text-gray-700">為確保輔導服務的品質與廣度，我們需要以下經費支持：</p>
+                        <div class="sub-accordion-container">
+                            <div class="sub-accordion-header" onclick="toggleAccordion('funding-staff', true)">
+                                <h3>人力與專業發展</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="funding-staff" class="sub-accordion-content">
+                                <ul class="space-y-2 text-xl text-gray-700">
+                                    <li><i class="fas fa-users-cog text-blue-500 mr-2"></i> 專任輔導老師人力與時數彈性。</li>
+                                    <li><i class="fas fa-book-reader text-purple-500 mr-2"></i> 教師輔導知能研習。</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="sub-accordion-container">
+                            <div class="sub-accordion-header" onclick="toggleAccordion('funding-equipment', true)">
+                                <h3>輔導諮商軟體與資訊設備</h3>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div id="funding-equipment" class="sub-accordion-content">
+                                <p class="text-xl text-gray-700">我們需要專業軟體及硬體設備，以提升服務效率與資料管理。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Outcomes of Guidance (Accordion) -->
+        <div id="slide-9" class="slide">
+            <div class="slide-layout-flex slide-content">
+                <div class="image-panel">
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBbX381sqMMUKtRcHLX2GTRMMbhz3mLljwyGfCIBpyOUsfxbAKufhGpMu51mgtNYZW2hXpmNMt_U5hQMrnRdeem6ge41msCbrX8zAkSPsd3NUl7KDwadjSitekuJtse7E8YgVjxaSewR8FdnnW0U-2=w1365-h911-s-no-gm?authuser=0" alt="輔導的成果" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+                <div class="text-panel">
+                    <h2 class="flex items-center mb-4 text-3xl md:text-4xl font-extrabold tracking-wide text-shadow-heading">
+                        <i class="fas fa-chart-bar bg-cyan-400 text-white rounded-full p-3 text-2xl flex items-center justify-center mr-3 shadow-md"></i>
+                        輔導的成果：我們的預期目標
+                    </h2>
+                    
+                    <div id="outcome-content">
+                        <p class="text-2xl text-gray-700">學生與親師層面目標</p>
+                        <div class="flex flex-col gap-4 mt-2">
+                            <div class="flex flex-col md:flex-row gap-6">
+                                <div class="sub-accordion-container">
+                                    <div class="sub-accordion-header" onclick="toggleAccordion('outcome-student', false)">
+                                        <h3>學生層面</h3>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div id="outcome-student" class="sub-accordion-content">
+                                        <ul class="space-y-2 text-xl text-gray-700">
+                                            <li><i class="fas fa-child text-blue-500 mr-2"></i> <span class="font-extrabold text-blue-600">情緒與人際能力：</span> 預期參與小團體的學生，在前後測中能展現出 <span class="font-bold text-red-600">80%</span> 的能力提升。</li>
+                                            <li><i class="fas fa-graduation-cap text-green-500 mr-2"></i> <span class="font-extrabold text-green-600">學業與身心穩定度：</span> 預期受輔導個案的休退學率能低於 <span class="font-bold text-red-600">5%</span>。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="sub-accordion-container">
+                                    <div class="sub-accordion-header" onclick="toggleAccordion('outcome-parent', false)">
+                                        <h3>親師層面</h3>
+                                        <i class="fas fa-chevron-down"></i>
+                                    </div>
+                                    <div id="outcome-parent" class="sub-accordion-content">
+                                        <ul class="space-y-2 text-xl text-gray-700">
+                                            <li><i class="fas fa-comments text-orange-500 mr-2"></i> <span class="font-extrabold text-orange-600">親師諮詢服務：</span> 預計每學期提供超過 <span class="font-bold text-red-600">50人次</span> 的諮詢服務。</li>
+                                            <li><i class="fas fa-chalkboard-teacher text-purple-500 mr-2"></i> <span class="font-extrabold text-purple-600">親師輔導知能：</span> 預計辦理至少 <span class="font-bold text-red-600">4場</span> 親師知能講座，總參與人數達 <span class="font-bold text-red-600">100人</span>。</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thanks and Outlook -->
+        <div id="slide-10" class="slide">
+            <div class="slide-layout-flex slide-content">
+                <div class="image-panel">
+                    <img src="https://lh3.googleusercontent.com/pw/AP1GczPBbX381sqMMUKtRcHLX2GTRMMbhz3mLljwyGfCIBpyOUsfxbAKufhGpMu51mgtNYZW2hXpmNMt_U5hQMrnRdeem6ge41msCbrX8zAkSPsd3NUl7KDwadjSitekuJtse7E8YgVjxaSewR8FdnnW0U-2=w1365-h911-s-no-gm?authuser=0" alt="感謝與展望" class="rounded-2xl shadow-lg w-full h-auto">
+                </div>
+                <div class="text-panel">
+                    <h2 class="flex items-center justify-center mb-4 text-3xl md:text-4xl font-extrabold tracking-wide text-shadow-heading">
+                        <i class="fas fa-star bg-yellow-400 text-white rounded-full p-3 text-2xl flex items-center justify-center mr-3 shadow-md"></i>
+                        感謝與展望
+                    </h2>
+                    <p class="text-3xl md:text-4xl text-gray-700 mb-4 font-bold leading-relaxed">感謝家長委員會的支持與信任，<br>你們的支持是我們最重要的力量。</p>
+                    <p class="text-3xl md:text-4xl text-gray-700 mb-4 leading-relaxed">未來，我們將持續精進，與您攜手，<br>共同守護育林國小的每一個孩子。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="nav-buttons">
+            <span class="nav-button prev-slide"><i class="fas fa-chevron-left"></i></span>
+            <span class="nav-button next-slide"><i class="fas fa-chevron-right"></i></span>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const prevButton = document.querySelector('.prev-slide');
+            const nextButton = document.querySelector('.next-slide');
+            let currentSlide = 0;
+
+            const gradients = [
+                'linear-gradient(135deg, #FFEFBA, #FFECCB)',
+                'linear-gradient(135deg, #B0E0E6, #D3F1F5)',
+                'linear-gradient(135deg, #F08080, #F7C0C0)',
+                'linear-gradient(135deg, #DDA0DD, #EEDDF0)',
+                'linear-gradient(135deg, #FFD580, #FFE6B3)', // 全人教育策略
+                'linear-gradient(135deg, #FFA07A, #FFC9B0)',
+                'linear-gradient(135deg, #ADD8E6, #C7E8F0)',
+                'linear-gradient(135deg, #90EE90, #C2F8C2)',
+                'linear-gradient(135deg, #DDA0DD, #F0B3F0)',
+                'linear-gradient(135deg, #FFEFBA, #FFECCB)',
+                'linear-gradient(135deg, #C2DFFF, #E0EFFF)'
+            ];
+
+            function showSlide(index) {
+                const slideToShow = slides[index];
+                
+                // Use background property for gradient
+                slideToShow.style.background = gradients[index % gradients.length];
+
+                slides.forEach((slide, i) => {
+                    slide.classList.remove('active');
+                    if (i === index) {
+                        slide.classList.add('active');
+                    }
+                });
+            }
+
+            prevButton.addEventListener('click', () => {
+                currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(currentSlide);
+            });
+
+            nextButton.addEventListener('click', () => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                showSlide(currentSlide);
+            });
+
+            showSlide(currentSlide);
+        });
+
+        function toggleAccordion(id, closeOthers) {
+            const content = document.getElementById(id);
+            const container = content.parentElement;
+            const header = container.querySelector('.accordion-header, .sub-accordion-header');
+            
+            const isAlreadyOpen = content.classList.contains('open');
+
+            if (closeOthers) {
+                const currentSlide = document.querySelector('.slide.active');
+                const allContainers = currentSlide.querySelectorAll('.accordion-container, .sub-accordion-container');
+                
+                allContainers.forEach(c => {
+                    const cContent = c.querySelector('.accordion-content, .sub-accordion-content');
+                    const cHeader = c.querySelector('.accordion-header, .sub-accordion-header');
+                    if (cContent.id !== id) {
+                        cContent.classList.remove('open');
+                        cHeader.classList.remove('active');
+                        c.classList.remove('highlighted');
+                    }
+                });
+            }
+
+            if (!isAlreadyOpen) {
+                content.classList.add('open');
+                header.classList.add('active');
+                container.classList.add('highlighted');
+            }
+        }
+    </script>
+</body>
+</html>
